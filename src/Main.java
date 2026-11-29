@@ -45,9 +45,9 @@ public class Main {
                 System.out.println((i + 1) + ". " + openMeals.get(i).getType());
             }
             
-            System.out.println("---------------------------\n");
+            System.out.println("---------------------------");
             
-            int choice = inRangeChecker(scanner, "Select a number to see menu (1-" + openMeals.size() + "): ", 1, openMeals.size());
+            int choice = inRangeChecker(scanner, "\nSelect a number to see menu (1-" + openMeals.size() + "): ", 1, openMeals.size());
             Meal chosenMeal = openMeals.get(choice - 1);
 
             System.out.println("\n---- " + chosenMeal.getType() + " Menu ----");
@@ -57,14 +57,14 @@ public class Main {
                 System.out.println((i + 1) + ". " + station.getName());
             }
 
-            System.out.println("---------------------------\n");
+            System.out.println("---------------------------");
             
-            int stationChoice = inRangeChecker(scanner, "Select a station number to see items (1-" + chosenMeal.getStations().size() + "): ", 1, chosenMeal.getStations().size());
+            int stationChoice = inRangeChecker(scanner, "\nSelect a station number to see items (1-" + chosenMeal.getStations().size() + "): ", 1, chosenMeal.getStations().size());
             Station chosenStation = chosenMeal.getStations().get(stationChoice - 1);
 
             printItems(chosenStation);
             
-            int itemChoice = inRangeChecker(scanner, "Select an item to log (1-" + chosenStation.getItems().size() + "): ", 1, chosenStation.getItems().size());
+            int itemChoice = inRangeChecker(scanner, "\nSelect an item to log (1-" + chosenStation.getItems().size() + "): ", 1, chosenStation.getItems().size());
             Item chosenItem = chosenStation.getItems().get(itemChoice - 1);
 
             System.out.println("\n---------------------------");
@@ -74,7 +74,7 @@ public class Main {
                 
                 printItems(chosenStation);
                 
-                itemChoice = inRangeChecker(scanner, "Select an item to log (1-" + chosenStation.getItems().size() + "): ", 1, chosenStation.getItems().size());
+                itemChoice = inRangeChecker(scanner, "\nSelect an item to log (1-" + chosenStation.getItems().size() + "): ", 1, chosenStation.getItems().size());
                 chosenItem = chosenStation.getItems().get(itemChoice - 1);
 
                 System.out.println("\n---------------------------");
@@ -183,10 +183,12 @@ public class Main {
                 if (input >= min && input <= max) {
                     return input;
                 } else {
+                    System.out.println("\n---------------------------");
                     System.out.println("\nInvalid input. Please enter a number between " + min + " and " + max + ".");
                     System.out.println("\n---------------------------");
                 }
             } else {
+                System.out.println("\n---------------------------");
                 System.out.println("\nInvalid input. Please enter a number between " + min + " and " + max + ".");
                 System.out.println("\n---------------------------");
                 scanner.next(); // get rid of the invalid input so we can try again
@@ -203,10 +205,12 @@ public class Main {
                 if (input > 0) {
                     return input;
                 } else {
+                    System.out.println("\n---------------------------");
                     System.out.println("\nInvalid input. Please enter a positive number.");
                     System.out.println("\n---------------------------");
                 }
             } else {
+                System.out.println("\n---------------------------");
                 System.out.println("\nInvalid input. Please enter a positive number.");
                 System.out.println("\n---------------------------");
                 scanner.next(); // get rid of the invalid input so we can try again
@@ -222,7 +226,7 @@ public class Main {
             Item item = station.getItems().get(i);
             System.out.println((i + 1) + ". " + item.getName());
         }
-        System.out.println("---------------------------\n");
+        System.out.println("---------------------------");
     }
 
     public static void printSummary(double calories, double protein, double carbs, double fat) {
