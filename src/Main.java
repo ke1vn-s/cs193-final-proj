@@ -1,6 +1,7 @@
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.io.IOException;
 
 
 public class Main {
@@ -104,7 +105,7 @@ public class Main {
 
             System.out.println("\n---------------------------");
 
-            System.out.print("\nContinued logging? (y/n): ");
+            System.out.print("\nContinue logging? (y/n): ");
             continueLogging = scanner.next();
 
             while (!continueLogging.equalsIgnoreCase("y") && !continueLogging.equalsIgnoreCase("n")) {
@@ -115,6 +116,14 @@ public class Main {
             }
 
         
+        }
+
+        try {
+            Logger.logSession(calories, protein, carbs, fat);
+        } catch (IOException e) {
+            printSummary(calories, protein, carbs, fat);
+            System.out.println("\nCouldn't log session.");
+            return;
         }
 
         printSummary(calories, protein, carbs, fat);
