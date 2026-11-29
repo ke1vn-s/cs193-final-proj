@@ -8,11 +8,11 @@ Most meals are eaten at the Purdue dining hall, and as someone who works out and
 
 ## How It Works (MVP)
 
-- Call menu API and parse the JSON in java
-- Get the nutrition API for an item 
-- Show menu and let user select what they ate
-- Add up the calories and nutrients
-- Display the total calories and nutrients
+- Gets today's Wiley dining menu from Purdue Dining API
+- User picks a meal, station, than an item
+- Get the item's nutrition from the nutrition API and ask how many servings 
+- Repeats until user is done, adding up the calories and macronutrients
+- Displays the total calories and macronutrients, and saves session into a `nutrition_log.csv` with timestamp
 
 ![System diagram](docs/Flowchart.png)
 
@@ -22,44 +22,106 @@ Most meals are eaten at the Purdue dining hall, and as someone who works out and
 
 - **Language:** Java
 - **Libraries:** java.net.http.HttpClient, java.time, java.util.Scanner, java.nio.file, Gson
-- **External tools:** curl, Purdue Dining API
-- **Data Storage:** CSV File
+- **External tools:** Purdue Dining API (free, public, and no key needed)
+- **Data Storage:** CSV File (`nutrition_log.csv`)
 
 ## Setup
 
-1. Install Java
-2. Clone Repo:
+1. Install Java JDK (ver 11 or newer); check with:
+   ```bash
+   java -version
+   ```
+3. Clone Repo:
    ```bash
    git clone https://github.com/ke1vn-s/cs193-final-proj
    cd cs193-final-proj
    ```
-3. Download GSON `.jar` file and put in `lib/` folder.
+4. Compile:
+   ```bash
+   javac -cp "lib/*" -d out src/*.java
+   ```
+5. Run:
+   - Windows: `java -cp "out;lib/*" Main`
+   - Mac/Linux: `java -cp "out:lib/*" Main`
 
-*coming back after code written*
+*Gson is already included in `lib/`, so nothing else to download*
 
 ## Usage
 
 ```text
-Dining Court: Wiley
-1. Cheese Pizza
-2. Lasagna
-...
-Select an item (0 to end): 1
-Serving(s): 2
-Select an item (0 to end): 0
+---- Wiley Dining Menu ----
+1. Lunch
+2. Dinner
+---------------------------
 
-Totals:
-Calories: 300
-Protein: 10g
-Carbs: 3g
-Fat: 15g
+Select a number to see menu (1-2): 1
+
+---- Lunch Menu ----
+1. La Fonda
+2. Romeo & Parmesan
+3. Classic Flavors
+4. Mozzarella Fresca
+5. Fresh Tastes
+6. Gluten Friendly
+7. Delectables
+8. Vegetarian
+9. By Request
+---------------------------
+
+Select a station number to see items (1-9): 2
+
+---- Romeo & Parmesan Items ----
+1. Meatballs with Marinara
+2. Rotini
+3. Marinara Sauce
+4. GF Alfredo Sauce
+5. Shredded 3 Cheese Blend
+6. Grated Parmesan Cheese
+7. Crushed Red Pepper
+---------------------------
+
+Select an item to log (1-7): 3
+
+---------------------------
+
+How many servings of Marinara Sauce (1/4 Cup)?: 4
+
+---------------------------
+
+Logged 4.0 serving(s) of Marinara Sauce.
+
+---------------------------
+
+Continue logging? (y/n): n
+
+---- Nutrition Summary ----
+
+Total Calories: 101 calories
+Total Protein: 4g
+Total Carbohydrates: 16g
+Total Fat: 3g
 ```
+How a session looks when stored in `nutrition_log.csv`:
+```text
+timestamp,calories,protein,carbs,fat
+2026-11-28 19:30,101,4,16,3
+```
+## Roadmap
+
+- [x] Get today's menu from Purdue Dining API
+- [x] Choose meal, station, item
+- [x] Get nutrition and calculate totals for multiple items
+- [x] Handle errors and invalid inputs
 
 ## Future Plans
 
-- [ ] Save each day into a log
+- [x] Save each day into a log
 - [ ] Choose any dining hall
-- [ ] Handling items that don’t have nutrient info
+- [ ] Handling items that don’t have nutrient info by letting you take your own guess at the nutrients if you want to
+
+## Demo
+
+[Video Walkthrough]()
 
 ## Author
 
