@@ -4,7 +4,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.LocalDate;
 import com.google.gson.Gson;
-
+// handles the API calls to get the menu and nutrition information from the Purdue Dining API
 public class DiningApi {
     
     public static Menu getMenu() throws Exception {
@@ -18,6 +18,9 @@ public class DiningApi {
         return new Gson().fromJson(response.body(), Menu.class);
     }
 
+    // gets the nutrition information for a specific item by its ID
+    // returns an ItemNutrition object that contains the nutrition information for the item,
+    // since the Menu only gives item names and IDs, not the nutrition information
     public static ItemNutrition getNutrition(String itemId) throws Exception {
         String url = "https://api.hfs.purdue.edu/menus/v2/items/" + itemId;
 

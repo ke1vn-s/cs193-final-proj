@@ -23,7 +23,9 @@ public class Main {
             return;
         }
 
+
         Scanner scanner = new Scanner(System.in);
+
 
         String continueLogging = "y";
         while (continueLogging.equalsIgnoreCase("y")) {
@@ -59,16 +61,7 @@ public class Main {
             int stationChoice = inRangeChecker(scanner, "Select a station number to see items (1-" + chosenMeal.getStations().size() + "): ", 1, chosenMeal.getStations().size());
             Station chosenStation = chosenMeal.getStations().get(stationChoice - 1);
 
-
-            System.out.println("\n---- " + chosenStation.getName() + " Items ----");
-            
-            for (int i = 0; i < chosenStation.getItems().size(); i++) {
-                    Item item = chosenStation.getItems().get(i);
-                    System.out.println((i + 1) + ". " + item.getName());
-                }
-            
-            
-            System.out.println("---------------------------\n");
+            printItems(chosenStation);
             
             int itemChoice = inRangeChecker(scanner, "Select an item to log (1-" + chosenStation.getItems().size() + "): ", 1, chosenStation.getItems().size());
             Item chosenItem = chosenStation.getItems().get(itemChoice - 1);
@@ -78,12 +71,7 @@ public class Main {
             while (!chosenItem.isNutritionReady()) {
                 System.out.println("\nNutrition information is not available for " + chosenItem.getName() + ".");
                 
-                System.out.println("\n---- " + chosenStation.getName() + " Items ----");
-                for (int i = 0; i < chosenStation.getItems().size(); i++) {
-                        Item item = chosenStation.getItems().get(i);
-                        System.out.println((i + 1) + ". " + item.getName());
-                    }
-                System.out.println("\n---------------------------");
+                printItems(chosenStation);
                 
                 itemChoice = inRangeChecker(scanner, "Select an item to log (1-" + chosenStation.getItems().size() + "): ", 1, chosenStation.getItems().size());
                 chosenItem = chosenStation.getItems().get(itemChoice - 1);
@@ -91,6 +79,9 @@ public class Main {
                 System.out.println("\n---------------------------");
             } 
             
+            // in case the user selects an item that is nutrition ready, 
+            // but the API call fails for some reason, 
+            // we want to catch the exception and let the user try again
             ItemNutrition nutrition;
             try {
                 nutrition = DiningApi.getNutrition(chosenItem.getID());
@@ -99,7 +90,7 @@ public class Main {
                 continue;
             }
             
-            double servings = doubleChecker(scanner, "How many servings of " + chosenItem.getName() +
+            double servings = doubleChecker(scanner, "\nHow many servings of " + chosenItem.getName() +
                                 " (" + getLabel(nutrition, "Serving Size") + ")?: ");
 
             calories += getValue(nutrition, "Calories") * servings;
@@ -126,14 +117,15 @@ public class Main {
         
         }
 
-        System.out.println("\n---- Nutrition Summary ----");
-        System.out.println("\nTotal Calories: " + String.format("%.0f", calories) + " calories");
-        System.out.println("Total Protein: " + String.format("%.0f", protein) + "g");
-        System.out.println("Total Carbohydrates: " + String.format("%.0f", carbs) + "g");
-        System.out.println("Total Fat: " + String.format("%.0f", fat) + "g");
+        printSummary(calories, protein, carbs, fat);
 
     }
 
+
+
+    // comparing to if Status is "Open", since open meals don't mean the meal is currently being served, 
+    // just that it is available to be served at some point during the day,
+    // so let the user decide if they want to log a meal that is not currently being served
     public static ArrayList<Meal> getOpenMeals(Menu menu) {
         List<Meal> meals = menu.getMeals();
         ArrayList<Meal> openMeals = new ArrayList<>();
@@ -149,6 +141,8 @@ public class Main {
         return openMeals;
     }
 
+    // search by name instead of index because order isn't guaranteed to be the same as the API response,
+    // and some don't have a Value field, so we need to check for null before returning the value
     public static double getValue(ItemNutrition nutrition, String name) {
         for (NutritionFact fact : nutrition.getNutrition()) {
             if (fact.getName().equalsIgnoreCase(name) && fact.getValue() != null) {
@@ -159,6 +153,8 @@ public class Main {
 
     }
 
+    // search by name instead of index because the order isn't guaranteed.
+    // used for display values like Serving Size, which only has a LabelValue.
     public static String getLabel(ItemNutrition nutrition, String name) {
         for (NutritionFact fact : nutrition.getNutrition()) {
             if (fact.getName().equalsIgnoreCase(name)) {
@@ -171,6 +167,8 @@ public class Main {
     public static int inRangeChecker(Scanner scanner, String prompt, int min, int max) {
         while (true) {
             System.out.print(prompt);
+            // checks input is a number before reading it
+            // calling nextInt() on letters will throw an exception
             if (scanner.hasNextInt()) {
                 int input = scanner.nextInt();
                 if (input >= min && input <= max) {
@@ -182,7 +180,7 @@ public class Main {
             } else {
                 System.out.println("\nInvalid input. Please enter a number between " + min + " and " + max + ".");
                 System.out.println("\n---------------------------");
-                scanner.next();
+                scanner.next(); // get rid of the invalid input so we can try again
             }
         }
     }
@@ -190,6 +188,7 @@ public class Main {
     public static double doubleChecker(Scanner scanner, String prompt) {
         while (true) {
             System.out.print(prompt);
+            // same as inRangeChecker, but allows decimal
             if (scanner.hasNextDouble()) {
                 double input = scanner.nextDouble();
                 if (input > 0) {
@@ -201,9 +200,28 @@ public class Main {
             } else {
                 System.out.println("\nInvalid input. Please enter a positive number.");
                 System.out.println("\n---------------------------");
-                scanner.next();
+                scanner.next(); // get rid of the invalid input so we can try again
             }
         }
+    }
+
+    // was repeating printing a station's items twice, 
+    // so made a method to print the items of a station to reduce code duplication
+    public static void printItems(Station station) {
+        System.out.println("\n---- " + station.getName() + " Items ----");
+        for (int i = 0; i < station.getItems().size(); i++) {
+            Item item = station.getItems().get(i);
+            System.out.println((i + 1) + ". " + item.getName());
+        }
+        System.out.println("---------------------------\n");
+    }
+
+    public static void printSummary(double calories, double protein, double carbs, double fat) {
+        System.out.println("\n---- Nutrition Summary ----");
+        System.out.println("\nTotal Calories: " + String.format("%.0f", calories) + " calories");
+        System.out.println("Total Protein: " + String.format("%.0f", protein) + "g");
+        System.out.println("Total Carbohydrates: " + String.format("%.0f", carbs) + "g");
+        System.out.println("Total Fat: " + String.format("%.0f", fat) + "g");
     }
 
 }
