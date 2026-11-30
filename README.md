@@ -9,7 +9,7 @@ Most meals are eaten at the Purdue dining hall, and as someone who works out and
 ## How It Works (MVP)
 
 - Gets today's Wiley dining menu from Purdue Dining API
-- User picks a meal, station, than an item
+- User picks a meal, station, then an item
 - Get the item's nutrition from the nutrition API and ask how many servings 
 - Repeats until user is done, adding up the calories and macronutrients
 - Displays the total calories and macronutrients, and saves session into a `nutrition_log.csv` with timestamp
@@ -31,16 +31,16 @@ Most meals are eaten at the Purdue dining hall, and as someone who works out and
    ```bash
    java -version
    ```
-3. Clone Repo:
+2. Clone Repo:
    ```bash
    git clone https://github.com/ke1vn-s/cs193-final-proj
    cd cs193-final-proj
    ```
-4. Compile:
+3. Compile:
    ```bash
    javac -cp "lib/*" -d out src/*.java
    ```
-5. Run:
+4. Run:
    - Windows: `java -cp "out;lib/*" Main`
    - Mac/Linux: `java -cp "out:lib/*" Main`
 
