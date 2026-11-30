@@ -14,7 +14,7 @@ Most meals are eaten at the Purdue dining hall, and as someone who works out and
 - Repeats until user is done, adding up the calories and macronutrients
 - Displays the total calories and macronutrients, and saves session into a `nutrition_log.csv` with timestamp
 
-![System diagram](docs/Flowchart.png)
+![System diagram](docs/Flowchart2.png)
 
 [Eisenhower Matrix](docs/Matrix.pdf)
 
@@ -106,6 +106,10 @@ How a session looks when stored in `nutrition_log.csv`:
 timestamp,calories,protein,carbs,fat
 2026-11-28 19:30,101,4,16,3
 ```
+To view your log from the project folder:
+- Windows: `Get-Content nutrition_log.csv` (or `start nutrition_log.csv` to open in Excel)
+- Mac/Linux: `cat nutrition_log.csv` (or `open nutrition_log.csv` on Mac)
+  
 ## Roadmap
 
 - [x] Get today's menu from Purdue Dining API
@@ -118,10 +122,11 @@ timestamp,calories,protein,carbs,fat
 - [x] Save each day into a log
 - [ ] Choose any dining hall
 - [ ] Handling items that don’t have nutrient info by letting you take your own guess at the nutrients if you want to
+- [ ] Being able to go back to previous days to log days you missed
 
 ## Demo
 
-[Video Walkthrough]()
+[Video Walkthrough](https://youtu.be/L8W3CtVU3TU)
 
 ## Author
 
